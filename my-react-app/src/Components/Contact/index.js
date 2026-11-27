@@ -36,7 +36,6 @@ const Contact = () => {
               key={info.title}
               title={info.title}
               content={info.content}
-              isLink={info.isLink}
             />
           ))}
           <SocialLinks />

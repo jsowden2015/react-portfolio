@@ -11,8 +11,7 @@ const Portfolio = ({ setCurrentPage }) => {
     <>
       <article className="hero">
         <p className="hero-kicker">{HERO.kicker}</p>
-        <h1>{HERO.name}</h1>
-        <p className="hero-role">{HERO.role}</p>
+        <h1>{HERO.title}</h1>
         <p className="hero-lead">{HERO.lead}</p>
         <ul className="actions hero-actions">
           <li>

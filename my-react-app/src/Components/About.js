@@ -1,15 +1,12 @@
 import React from 'react';
 import { ABOUT, SOCIAL_LINKS } from '../config/constants';
 
-const About = () => {
-  const linkedInUrl =
-    SOCIAL_LINKS.find((link) => link.icon === 'fa-linkedin')?.href ||
-    'https://www.linkedin.com/in/justin-sowden-361005184/';
+const linkedInUrl = SOCIAL_LINKS.find((link) => link.icon === 'fa-linkedin')?.href;
 
+const About = () => {
   return (
     <article className="about">
       <header className="page-header">
-        <p className="page-kicker">{ABOUT.kicker}</p>
         <h1>{ABOUT.title}</h1>
         <p className="page-lede">{ABOUT.lede}</p>
       </header>
@@ -20,21 +17,25 @@ const About = () => {
         <h2 id="about-experience" className="about-section-title">
           Experience
         </h2>
-        <div className="about-role">
-          <p className="about-role-title">
-            {ABOUT.experience.role}
-            <span className="about-role-org"> · {ABOUT.experience.org}</span>
-          </p>
-          <p className="about-role-detail">{ABOUT.experience.detail}</p>
-        </div>
-        <ul className="about-highlights">
-          {ABOUT.highlights.map((item) => (
-            <li key={item.title}>
-              <strong>{item.title}</strong>
-              <span>{item.detail}</span>
-            </li>
-          ))}
-        </ul>
+        {ABOUT.roles.map((job) => (
+          <div key={`${job.role}-${job.org}`} className="about-role">
+            <p className="about-role-title">
+              {job.role}
+              <span className="about-role-org"> · {job.org}</span>
+            </p>
+            <p className="about-role-detail">{job.detail}</p>
+            {job.highlights?.length > 0 && (
+              <ul className="about-highlights">
+                {job.highlights.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
       </section>
 
       <section className="about-block" aria-labelledby="about-skills">
@@ -55,18 +56,20 @@ const About = () => {
         </div>
       </section>
 
-      <p className="about-footer">
-        Full history on{' '}
-        <a
-          href={linkedInUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Visit Justin Sowden's LinkedIn profile (opens in new tab)"
-        >
-          LinkedIn
-        </a>
-        .
-      </p>
+      {linkedInUrl && (
+        <p className="about-footer">
+          Full history on{' '}
+          <a
+            href={linkedInUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Justin Sowden's LinkedIn profile (opens in new tab)"
+          >
+            LinkedIn
+          </a>
+          .
+        </p>
+      )}
     </article>
   );
 };

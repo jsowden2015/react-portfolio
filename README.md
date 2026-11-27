@@ -4,31 +4,34 @@ A modern, responsive portfolio website showcasing my projects and skills as a we
 
 ## Features
 
-- **Portfolio Showcase**: Display of featured projects including JustShare, ParkPay, JustStream, and JustChat
-- **About Me Section**: Personal information and background
-- **Contact Form**: Easy way for visitors to get in touch
-- **Responsive Design**: Works seamlessly across desktop, tablet, and mobile devices
-- **Accessibility**: Built with WCAG guidelines in mind, including skip links, semantic HTML, and ARIA attributes
+- **Portfolio Showcase**: Featured and supporting project cards
+- **About Me Section**: Experience highlights and skills
+- **Contact**: LinkedIn outreach, with no on-site form
+- **Responsive Design**: Desktop and mobile layouts
+- **Accessibility**: Skip link, semantic HTML, and ARIA attributes
 
 ## Projects Featured
 
-- **JustShare** - File Sharing Platform (Web Development)
 - **ParkPay** - Parking Payment App (UI/UX Design)
+- **JustShare** - File Sharing Platform (Web Development)
 - **JustStream** - Streaming Dashboard WebApp (Frontend Development)
-- **JustChat** - Chat Application (Creative Design)
+- **JustChat** - Chat Application (Full Stack Development)
 
 ## Technologies
 
-- React 18.3.1
+- React 19
 - React Scripts 5.0.1
-- CSS3 with modern styling
-- Semantic HTML5
+- CSS custom properties
 
 ## Getting Started
 
-Navigate to the `my-react-app` directory and follow the instructions in that README.
+```bash
+cd my-react-app
+npm install
+npm start
+```
 
 ## Links
 
-- [LinkedIn](https://www.linkedin.com/in/justin-sowden-361005184/)
+- [LinkedIn](https://www.linkedin.com/in/justinsowden)
 - [GitHub](https://github.com/jsowden2015)

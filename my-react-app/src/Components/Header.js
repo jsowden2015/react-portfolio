@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { NAVIGATION_ITEMS, BREAKPOINTS, PAGE_KEYS } from '../config/constants';
+import {
+  NAVIGATION_ITEMS,
+  BREAKPOINTS,
+  PAGE_KEYS,
+  SOCIAL_LINKS
+} from '../config/constants';
 
 const Header = ({ currentPage, setCurrentPage, isDarkMode, toggleDarkMode }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -106,28 +111,19 @@ const Header = ({ currentPage, setCurrentPage, isDarkMode, toggleDarkMode }) => 
                 <span className="label">{isDarkMode ? 'Light Mode' : 'Dark Mode'}</span>
               </button>
             </li>
-            <li>
-              <a
-                href="https://www.linkedin.com/in/justin-sowden-361005184/"
-                className="icon brands fa-linkedin"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Justin Sowden's LinkedIn profile (opens in new tab)"
-              >
-                <span className="label">LinkedIn</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://github.com/jsowden2015"
-                className="icon brands fa-github"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Justin Sowden's GitHub profile (opens in new tab)"
-              >
-                <span className="label">GitHub</span>
-              </a>
-            </li>
+            {SOCIAL_LINKS.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  className={`icon brands ${link.icon}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit Justin Sowden's ${link.label} profile (opens in new tab)`}
+                >
+                  <span className="label">{link.label}</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>

@@ -71,17 +71,7 @@ function App() {
 
   return (
     <div id="wrapper" className={isDarkMode ? 'dark-mode' : ''}>
-      <a
-        href="#main"
-        className="skip-to-main"
-        onClick={handleSkipToMain}
-        onFocus={(e) => {
-          e.target.style.left = '0';
-        }}
-        onBlur={(e) => {
-          e.target.style.left = '-9999px';
-        }}
-      >
+      <a href="#main" className="skip-to-main" onClick={handleSkipToMain}>
         Skip to main content
       </a>
       <ErrorBoundary>
