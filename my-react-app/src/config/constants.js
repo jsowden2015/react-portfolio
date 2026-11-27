@@ -12,5 +12,8 @@ export {
   CONTACT,
   HERO,
   ABOUT,
+  PRIVACY,
   PORTFOLIO_PROJECTS
 } from './content';
+
+export { PAGE_META, DEFAULT_META } from './seo';

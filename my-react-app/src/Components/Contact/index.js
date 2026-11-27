@@ -29,8 +29,7 @@ const Contact = () => {
           )}
         </section>
 
-        <aside className="contact-aside" aria-label="Direct contact">
-          <h2 className="about-section-title">Direct</h2>
+        <aside className="contact-aside" aria-label="Location and social">
           {CONTACT_INFO.map((info) => (
             <ContactInfo
               key={info.title}

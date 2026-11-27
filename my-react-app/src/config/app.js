@@ -5,7 +5,9 @@
 export const PAGE_KEYS = {
   PORTFOLIO: 'portfolio',
   ABOUT: 'about',
-  CONTACT: 'contact'
+  CONTACT: 'contact',
+  PRIVACY: 'privacy',
+  NOT_FOUND: 'not-found'
 };
 
 export const BREAKPOINTS = {

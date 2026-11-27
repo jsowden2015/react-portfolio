@@ -3,13 +3,14 @@ import './App.css';
 import Header from './Components/Header';
 import MainContent from './Components/MainContent';
 import ErrorBoundary from './Components/ErrorBoundary';
-import { APP_CONFIG } from './config/constants';
+import { APP_CONFIG, PAGE_KEYS } from './config/constants';
 import {
   hashForPage,
   isPageHashTarget,
   isValidPage,
   pageFromHash
 } from './utils/pageHash';
+import { initAnalytics } from './utils/analytics';
 
 function App() {
   const [currentPage, setCurrentPageState] = useState(
@@ -19,6 +20,10 @@ function App() {
     const saved = localStorage.getItem('darkMode');
     return saved ? JSON.parse(saved) : false;
   });
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('darkMode', JSON.stringify(isDarkMode));
@@ -87,7 +92,21 @@ function App() {
         />
       </ErrorBoundary>
       <footer id="copyright">
-        <p>&copy; {new Date().getFullYear()} Justin Sowden</p>
+        <p>
+          <span>&copy; {new Date().getFullYear()} Justin Sowden</span>
+          <span className="footer-sep" aria-hidden="true">
+            ·
+          </span>
+          <a
+            href={`#${PAGE_KEYS.PRIVACY}`}
+            onClick={(e) => {
+              e.preventDefault();
+              setCurrentPage(PAGE_KEYS.PRIVACY);
+            }}
+          >
+            Privacy
+          </a>
+        </p>
       </footer>
     </div>
   );

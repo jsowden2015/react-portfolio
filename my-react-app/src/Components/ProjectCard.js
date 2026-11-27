@@ -1,10 +1,19 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 
 const ProjectCard = ({ project, featured = false }) => {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const imageRef = useRef(null);
   const titleLines = project.title.split('\n');
   const hasActions = Boolean(project.repoUrl || project.demoUrl);
   const categoryLabel = featured ? `Featured · ${project.date}` : project.date;
+  const imageAlt = project.imageAlt || project.title.replace(/\n/g, ' ');
+
+  useEffect(() => {
+    if (imageRef.current?.complete) {
+      setImageLoaded(true);
+    }
+  }, []);
 
   return (
     <article className={`project-card${featured ? ' project-card--featured' : ''}`}>
@@ -21,11 +30,17 @@ const ProjectCard = ({ project, featured = false }) => {
           ))}
         </h2>
       </header>
-      <div className="image fit">
+      <div className={`image fit${imageLoaded ? ' is-loaded' : ' is-loading'}`}>
+        {!imageLoaded && (
+          <div className="image-skeleton" aria-hidden="true" />
+        )}
         <img
+          ref={imageRef}
           src={`${process.env.PUBLIC_URL}/${project.image}`}
-          alt={project.imageAlt || project.title.replace(/\n/g, ' ')}
+          alt={imageAlt}
           loading="lazy"
+          onLoad={() => setImageLoaded(true)}
+          onError={() => setImageLoaded(true)}
         />
       </div>
       {project.outcome && <p className="project-outcome">{project.outcome}</p>}

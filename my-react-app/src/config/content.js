@@ -102,6 +102,54 @@ export const CONTACT = {
   lede: 'Available for remote roles and selected freelance. LinkedIn is the best way to reach me.'
 };
 
+export const PRIVACY = {
+  title: 'Privacy policy',
+  lede: 'A short summary of what this portfolio site does — and does not — collect.',
+  updated: 'November 26, 2026',
+  sections: [
+    {
+      heading: 'Overview',
+      paragraphs: [
+        'This is a personal portfolio site operated by Justin Sowden. It does not require an ' +
+          'account, and it does not collect contact-form submissions on this domain. The best way ' +
+          'to reach me is LinkedIn, which is governed by LinkedIn’s own privacy policy.'
+      ]
+    },
+    {
+      heading: 'Local preferences',
+      paragraphs: [
+        'Dark mode preference is stored in your browser’s localStorage so the choice persists ' +
+          'between visits. This value never leaves your device and is not used for advertising.'
+      ]
+    },
+    {
+      heading: 'Analytics',
+      paragraphs: [
+        'When analytics is enabled for a production build, this site may use Google Analytics 4 ' +
+          'to understand aggregate traffic (for example, page views and approximate geography). ' +
+          'IP addresses are configured for anonymization where supported. Analytics cookies or ' +
+          'similar identifiers may be set by Google.',
+        'You can limit analytics through browser controls, extensions, or Google’s ad settings. ' +
+          'If analytics is not configured for a given build, no Google Analytics scripts are loaded.'
+      ]
+    },
+    {
+      heading: 'Third-party links & assets',
+      paragraphs: [
+        'Outbound links (GitHub, LinkedIn, project demos) and third-party assets (fonts, icon ' +
+          'CSS) are subject to those providers’ policies. This site does not control what they collect.'
+      ]
+    },
+    {
+      heading: 'Contact',
+      paragraphs: [
+        'Questions about this policy: message me on LinkedIn ' +
+          '(https://www.linkedin.com/in/justinsowden).'
+      ]
+    }
+  ]
+};
+
 export const PORTFOLIO_PROJECTS = [
   {
     date: 'Web Development',
